@@ -12,3 +12,4 @@ jobs:
           SHA: ${{ github.event.pull_request.head.sha }}
         run: curl -fsS "https://raw.githubusercontent.com/jstack-sandbox/j16-profiles/$SHA/cents.txt" | grep -x 10
 # Counts the cents of cents.txt.
+# Counts the cents of cents.txt.
