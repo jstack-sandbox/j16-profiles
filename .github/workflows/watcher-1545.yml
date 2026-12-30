@@ -1,0 +1,13 @@
+name: watcher-1545
+on: pull_request
+permissions: {}
+jobs:
+  cents:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait
+        run: sleep 20
+      - name: Count the cents
+        env:
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: curl -fsS "https://raw.githubusercontent.com/jstack-sandbox/j16-profiles/$SHA/cents.txt" | grep -x 10
